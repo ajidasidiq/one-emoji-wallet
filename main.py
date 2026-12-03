@@ -13,6 +13,9 @@ EMOJI = "\U0001faab"  # U+1FAAB LOW BATTERY
 
 
 def main() -> int:
+    # The gate allows 1-280 chars; this entry must be exactly one emoji.
+    if len(EMOJI) != 1:
+        raise ValueError("entry must be exactly one emoji")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
